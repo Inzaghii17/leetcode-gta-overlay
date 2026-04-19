@@ -1,0 +1,258 @@
+/* ============================================================
+   LeetCode GTA Overlay — Popup Styles
+   Dark, sleek GTA-inspired settings panel
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0a0a0a;
+  color: #e0e0e0;
+}
+
+/* ---- Popup Container ---- */
+.popup {
+  padding: 16px;
+}
+
+/* ---- Header ---- */
+.popup__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.popup__logo {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.popup__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.popup__title {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: #FFD700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.popup__version {
+  font-size: 10px;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+/* ---- Divider ---- */
+.popup__divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 215, 0, 0.3) 50%,
+    transparent 100%
+  );
+  margin: 8px 0;
+}
+
+/* ---- Section ---- */
+.popup__section {
+  padding: 8px 0;
+}
+
+.popup__section-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+/* ---- Setting Row ---- */
+.popup__setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.popup__setting:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.popup__setting--column {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.popup__setting-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.popup__setting-icon {
+  font-size: 16px;
+}
+
+.popup__setting-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ccc;
+}
+
+/* ---- Toggle Switch ---- */
+.popup__toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.popup__toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.popup__toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #333;
+  border-radius: 24px;
+  transition: all 0.3s ease;
+}
+
+.popup__toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: #888;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.popup__toggle input:checked + .popup__toggle-slider {
+  background: rgba(255, 215, 0, 0.3);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+}
+
+.popup__toggle input:checked + .popup__toggle-slider::before {
+  transform: translateX(20px);
+  background: #FFD700;
+  box-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+}
+
+/* ---- Duration Buttons ---- */
+.popup__duration-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.popup__duration-btn {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #1a1a1a;
+  color: #999;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 1px;
+}
+
+.popup__duration-btn:hover {
+  border-color: #555;
+  color: #ccc;
+  background: #222;
+}
+
+.popup__duration-btn--active {
+  border-color: #FFD700;
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.08);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.15);
+}
+
+/* ---- Test Buttons ---- */
+.popup__test-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.popup__test-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.popup__test-btn--pass {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 215, 0, 0.05) 100%);
+  color: #FFD700;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.popup__test-btn--pass:hover {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.25) 0%, rgba(255, 215, 0, 0.1) 100%);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+.popup__test-btn--fail {
+  background: linear-gradient(135deg, rgba(255, 23, 68, 0.15) 0%, rgba(255, 23, 68, 0.05) 100%);
+  color: #FF1744;
+  border: 1px solid rgba(255, 23, 68, 0.3);
+}
+
+.popup__test-btn--fail:hover {
+  background: linear-gradient(135deg, rgba(255, 23, 68, 0.25) 0%, rgba(255, 23, 68, 0.1) 100%);
+  box-shadow: 0 0 12px rgba(255, 23, 68, 0.2);
+  transform: translateY(-1px);
+}
+
+.popup__test-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ---- Footer ---- */
+.popup__footer {
+  text-align: center;
+  padding-top: 12px;
+  font-size: 10px;
+  color: #555;
+  letter-spacing: 1px;
+}

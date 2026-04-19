@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetCode GTA Overlay Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <div class="popup__header">
+      <div class="popup__logo">
+        <img src="icons/icon48.png" alt="GTA Overlay" width="32" height="32">
+      </div>
+      <div class="popup__title-group">
+        <h1 class="popup__title">GTA OVERLAY</h1>
+        <p class="popup__version">v1.0.0 — LeetCode Edition</p>
+      </div>
+    </div>
+
+    <div class="popup__divider"></div>
+
+    <!-- Settings -->
+    <div class="popup__section">
+      <div class="popup__setting">
+        <div class="popup__setting-info">
+          <span class="popup__setting-icon">🎬</span>
+          <span class="popup__setting-label">Overlay Animation</span>
+        </div>
+        <label class="popup__toggle">
+          <input type="checkbox" id="toggle-overlay" checked>
+          <span class="popup__toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="popup__setting">
+        <div class="popup__setting-info">
+          <span class="popup__setting-icon">🔊</span>
+          <span class="popup__setting-label">Sound Effects</span>
+        </div>
+        <label class="popup__toggle">
+          <input type="checkbox" id="toggle-sound" checked>
+          <span class="popup__toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="popup__divider"></div>
+
+    <!-- Duration -->
+    <div class="popup__section">
+      <div class="popup__setting popup__setting--column">
+        <div class="popup__setting-info">
+          <span class="popup__setting-icon">⏱️</span>
+          <span class="popup__setting-label">Display Duration</span>
+        </div>
+        <div class="popup__duration-buttons">
+          <button class="popup__duration-btn" data-duration="3000">3s</button>
+          <button class="popup__duration-btn popup__duration-btn--active" data-duration="5000">5s</button>
+          <button class="popup__duration-btn" data-duration="7000">7s</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="popup__divider"></div>
+
+    <!-- Test Buttons -->
+    <div class="popup__section">
+      <p class="popup__section-title">Preview</p>
+      <div class="popup__test-buttons">
+        <button class="popup__test-btn popup__test-btn--pass" id="test-pass">
+          ✅ MISSION PASSED
+        </button>
+        <button class="popup__test-btn popup__test-btn--fail" id="test-fail">
+          ❌ MISSION FAILED
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup__footer">
+      <span>Made with 🎮 for LeetCoders</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

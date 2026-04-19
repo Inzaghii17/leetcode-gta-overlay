@@ -1,0 +1,115 @@
+/* ============================================================
+   LeetCode GTA Overlay — Styles & Animations
+   Image-based overlays using the real GTA PNG assets
+   ============================================================ */
+
+/* ============================================================
+   OVERLAY CONTAINER
+   ============================================================ */
+.gta-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+
+  /* Dark semi-transparent backdrop */
+  background: rgba(0, 0, 0, 0.80);
+
+  /* Fade the entire overlay in */
+  opacity: 0;
+  animation: overlayFadeIn 0.45s ease-out forwards;
+}
+
+/* Fade-out on dismiss */
+.gta-overlay.dismissing {
+  animation: overlayFadeOut 0.9s ease-in forwards !important;
+}
+
+/* ============================================================
+   THE IMAGE (the actual GTA PNG asset)
+   Scales up from nothing with a satisfying pop
+   ============================================================ */
+.gta-overlay__img {
+  display: block;
+  /* Let it breathe — max 70% wide so it never touches edges */
+  max-width: min(760px, 70vw);
+  width: auto;
+  height: auto;
+  /* Crisp pixel-perfect rendering */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+
+  /* Entrance: start flat and pop to full size */
+  opacity: 0;
+  transform: scaleY(0.15) scaleX(1.05);
+  animation: imgEntrance 0.55s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ============================================================
+   SCREEN SHAKE — applied to <html> on failure
+   ============================================================ */
+.gta-screen-shake {
+  animation: screenShake 0.55s ease-out;
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+/* Full overlay fade in */
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Full overlay fade out */
+@keyframes overlayFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/*
+  Image entrance — GTA-accurate squish-stretch:
+  1. Starts completely flat (scaleY ≈ 0)
+  2. Overshoots vertically (scaleY > 1) while squishing horizontally
+  3. Bounces back to 1:1
+*/
+@keyframes imgEntrance {
+  0%   {
+    opacity: 0;
+    transform: scaleY(0.15) scaleX(1.08);
+  }
+  40%  {
+    opacity: 1;
+    transform: scaleY(1.12) scaleX(0.94);
+  }
+  65%  {
+    transform: scaleY(0.93) scaleX(1.04);
+  }
+  82%  {
+    transform: scaleY(1.04) scaleX(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1) scaleX(1);
+  }
+}
+
+/* Screen shake: rapid translation jitter for failure */
+@keyframes screenShake {
+  0%   { transform: translate(0, 0); }
+  10%  { transform: translate(-10px, -6px); }
+  20%  { transform: translate(10px,   6px); }
+  30%  { transform: translate(-8px,   5px); }
+  40%  { transform: translate(8px,   -5px); }
+  50%  { transform: translate(-5px,   4px); }
+  60%  { transform: translate(5px,   -4px); }
+  70%  { transform: translate(-3px,   2px); }
+  80%  { transform: translate(3px,   -2px); }
+  90%  { transform: translate(-1px,   1px); }
+  100% { transform: translate(0, 0); }
+}
