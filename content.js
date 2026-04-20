@@ -19,9 +19,12 @@
 
   const COOLDOWN_MS = 7000; // Prevent re-triggering within 7s
   const OVERLAY_ID = 'gta-mission-overlay';
+  const SUBMIT_ARM_MS = 30000; // Window after Submit click during which detection is live
 
   // ---- State ----
   let lastTriggerTime = 0;
+  let submitArmed = false;   // true only after the Submit button is clicked
+  let submitArmTimer = null; // auto-disarms after SUBMIT_ARM_MS
   let settings = {
     soundEnabled: true,
     overlayEnabled: true,
@@ -93,6 +96,41 @@
 
     playFailed() {
       this.play('mission_failed.mp3');
+    },
+  };
+
+  // ---- Submit Guard ----
+  // Watches for a click on the real Submit button and arms the detection window.
+  // LeetCode's Submit button consistently contains the text "Submit" (not "Run").
+  const SubmitGuard = {
+    _arm() {
+      submitArmed = true;
+      clearTimeout(submitArmTimer);
+      // Auto-disarm after 30s in case the result never comes
+      submitArmTimer = setTimeout(() => {
+        submitArmed = false;
+      }, SUBMIT_ARM_MS);
+      console.log('[GTA Overlay] 🟢 Armed — waiting for submission result...');
+    },
+
+    _disarm() {
+      submitArmed = false;
+      clearTimeout(submitArmTimer);
+    },
+
+    start() {
+      document.body.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+
+        // Get the visible text of the button, stripping whitespace
+        const label = btn.textContent?.trim();
+
+        // Match exactly "Submit" — ignore "Run", "Run Code", etc.
+        if (label === 'Submit') {
+          this._arm();
+        }
+      }, true); // capture phase so we catch it before React
     },
   };
 
@@ -186,9 +224,13 @@
     observer: null,
 
     /**
-     * Check if we should trigger (cooldown check)
+     * Check if we should trigger.
+     * Requires: Submit button was clicked (not Run), and cooldown has elapsed.
      */
     _canTrigger() {
+      // 🔑 Only fire if the real Submit button was clicked
+      if (!submitArmed) return false;
+
       const now = Date.now();
       if (now - lastTriggerTime < COOLDOWN_MS) return false;
       lastTriggerTime = now;
@@ -247,6 +289,7 @@
               const result = this._scanNode(el);
               if (result && this._canTrigger()) {
                 console.log(`[GTA Overlay] Detected: ${result.keyword}`);
+                SubmitGuard._disarm(); // consume the armed state
                 OverlayManager.show(
                   result.type,
                   result.type === 'failed' ? result.keyword : undefined
@@ -266,6 +309,7 @@
               const result = this._scanNode(mutation.target);
               if (result && this._canTrigger()) {
                 console.log(`[GTA Overlay] Detected (text change): ${result.keyword}`);
+                SubmitGuard._disarm(); // consume the armed state
                 OverlayManager.show(
                   result.type,
                   result.type === 'failed' ? result.keyword : undefined
@@ -319,6 +363,7 @@
     window.addEventListener('popstate', () => {
       if (location.href !== currentUrl) {
         currentUrl = location.href;
+        SubmitGuard._disarm(); // new page — reset submit state
         DetectionEngine.start();
       }
     });
@@ -329,6 +374,7 @@
       originalPushState.apply(this, args);
       if (location.href !== currentUrl) {
         currentUrl = location.href;
+        SubmitGuard._disarm(); // new page — reset submit state
         DetectionEngine.start();
       }
     };
@@ -339,6 +385,7 @@
     console.log('[GTA Overlay] Initializing on', location.href);
     loadSettings();
     DetectionEngine.start();
+    SubmitGuard.start();     // 🔑 arm only on Submit clicks
     handleNavigation();
 
     // Preload audio files
